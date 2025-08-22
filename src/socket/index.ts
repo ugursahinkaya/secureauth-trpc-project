@@ -2,7 +2,7 @@ import {
   MongoClientApi as AuthClient,
   useMongoClient as useAuthClient,
 } from '@ugursahinkaya/secure-server-auth';
-import { LogLevel } from '@ugursahinkaya/ts-mongo-types';
+import { LogLevel } from '@ugursahinkaya/shared-types';
 import { base64ToArrayBuffer } from '@ugursahinkaya/utils';
 import { FastifyPluginCallback } from 'fastify';
 import { IncomingMessage, Server, ServerResponse, createServer } from 'http';
