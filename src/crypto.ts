@@ -1,0 +1,31 @@
+import { CryptoLib } from '@ugursahinkaya/crypto-lib';
+
+export const cryptoLib = new CryptoLib();
+
+export async function generateKey(token: string, clientPublicKey: string) {
+  await cryptoLib.generateKey(token);
+  await cryptoLib.importPublicKey(
+    cryptoLib.base64ToArrayBuffer(clientPublicKey) as ArrayBuffer,
+    token,
+  );
+  return cryptoLib.arrayBufferToBase64(await cryptoLib.exportKey(token));
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function encrypt(data: Record<string, any>, receiver: string) {
+  try {
+    const [ciphertext, iv] = await cryptoLib.encrypt(
+      JSON.stringify(data),
+      receiver,
+    );
+    const concatenatedArray = new Uint8Array(
+      iv.byteLength + ciphertext.byteLength,
+    );
+    concatenatedArray.set(new Uint8Array(iv), 0);
+    concatenatedArray.set(new Uint8Array(ciphertext), iv.byteLength);
+
+    return Buffer.from(concatenatedArray);
+  } catch {
+    throw new Error('Encryption failed');
+  }
+}
